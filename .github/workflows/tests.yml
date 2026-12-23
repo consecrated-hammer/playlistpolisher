@@ -105,6 +105,7 @@ jobs:
         run: |
           docker run -d --name app --network none \
             -e SECRET_KEY=startup-check-only-not-a-real-secret-value \
+            -e SPOTIFY_CLIENT_ID=startup-check -e SPOTIFY_CLIENT_SECRET=startup-check \
             playlistpolisher:startup-check
           for i in $(seq 1 30); do
             if docker exec app python3 -c "
