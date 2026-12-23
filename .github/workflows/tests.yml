@@ -88,3 +88,34 @@ jobs:
 
       - name: Test docker-compose configuration
         run: docker compose config
+
+  startup-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Build the production image
+        run: docker build -t playlistpolisher:startup-check .
+
+      # No network and no real settings: this only proves the image starts and
+      # serves the app. Merges are automatic, so a broken image must fail here.
+      - name: Start the image and wait for it to answer
+        run: |
+          docker run -d --name app --network none \
+            -e SECRET_KEY=startup-check-only-not-a-real-secret-value \
+            -e SPOTIFY_CLIENT_ID=startup-check -e SPOTIFY_CLIENT_SECRET=startup-check \
+            playlistpolisher:startup-check
+          for i in $(seq 1 30); do
+            if docker exec app python3 -c "
+          import json, urllib.request as u
+          body = json.load(u.urlopen('http://127.0.0.1:8001/openapi.json', timeout=5))
+          assert body['paths']
+          page = u.urlopen('http://127.0.0.1:8001/', timeout=5).read()
+          assert b'<html' in page.lower()
+          " 2>/dev/null; then echo "Started after ~$((i * 2))s"; exit 0; fi
+            sleep 2
+          done
+          docker logs app
+          exit 1
