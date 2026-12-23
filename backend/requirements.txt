@@ -5,7 +5,6 @@ uvicorn[standard]==0.54.0
 python-dotenv==1.2.3
 spotipy==2.26.0
 cryptography==51.0.1
-passlib[bcrypt]==1.7.4
 python-multipart==0.0.32
 pydantic==2.13.5
 pydantic-settings==2.15.0
