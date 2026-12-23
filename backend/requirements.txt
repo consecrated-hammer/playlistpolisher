@@ -1,11 +1,11 @@
 # FastAPI Backend Dependencies
 # Core Framework
-fastapi==0.168.1
+fastapi==0.168.3
 uvicorn[standard]==0.58.0
 python-dotenv==1.2.4
 spotipy==2.26.0
 cryptography==51.0.1
-python-multipart==0.0.34
+python-multipart==0.0.37
 pydantic==2.14.4
 pydantic-settings==2.16.4
 httpx==0.29.0
