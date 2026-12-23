@@ -1,17 +1,17 @@
 # FastAPI Backend Dependencies
 # Core Framework
-fastapi==0.141.1
-uvicorn[standard]==0.54.0
-python-dotenv==1.2.3
+fastapi==0.168.1
+uvicorn[standard]==0.58.0
+python-dotenv==1.2.4
 spotipy==2.26.0
 cryptography==51.0.1
-python-multipart==0.0.32
-pydantic==2.13.5
-pydantic-settings==2.15.0
-httpx==0.28.1
+python-multipart==0.0.34
+pydantic==2.14.4
+pydantic-settings==2.16.4
+httpx==0.29.0
 
 # Development dependencies
-pytest==9.1.1
-pytest-asyncio==1.4.0
+pytest==9.2.0
+pytest-asyncio==1.5.0
 black==26.12.0
-flake8==7.4.1
+flake8==7.5.0
