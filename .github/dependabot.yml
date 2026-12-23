@@ -8,6 +8,12 @@ updates:
     schedule:
       interval: "monthly"
     open-pull-requests-limit: 3
+    # eslint-plugin-react doesn't support ESLint 10 yet. Drop this once it does.
+    ignore:
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
     groups:
       # Kept apart because a stricter lint rule fails the tests and holds up everything grouped with it.
       lint-tools:

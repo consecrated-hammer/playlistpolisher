@@ -45,6 +45,11 @@ export default [
       "react/no-unescaped-entities": "off",
       "no-unused-vars": ["error", { caughtErrors: "none" }],
       "react-hooks/set-state-in-effect": "off",
+      // These check code for the React Compiler, which this app doesn't use.
+      "react-hooks/immutability": "off",
+      "react-hooks/preserve-manual-memoization": "off",
+      "react-hooks/purity": "off",
+      "react-hooks/static-components": "off",
     },
   }),
   {
